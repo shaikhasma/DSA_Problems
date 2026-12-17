@@ -4,20 +4,18 @@ class Solution {
         int n = nums.length;
         int[] answer = new int[n];
 
+        Arrays.fill(answer, 1);
+
         int left = 1;
-
-        // First pass: Prefix product
-        for(int i = 0; i < n; i++) {
-            answer[i] = left;
-            left *= nums[i];
-        }
-
         int right = 1;
 
-        // Second pass: Suffix product
-        for(int i = n - 1; i >= 0; i--) {
-            answer[i] *= right;
-            right *= nums[i];
+        for(int i = 0; i < n; i++) {
+
+            answer[i] *= left;
+            answer[n - 1 - i] *= right;
+
+            left *= nums[i];
+            right *= nums[n - 1 - i];
         }
 
         return answer;
