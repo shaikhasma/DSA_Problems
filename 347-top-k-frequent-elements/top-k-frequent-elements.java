@@ -2,6 +2,7 @@ class Solution {
     public int[] topKFrequent(int[] nums, int k) {
         
         Map<Integer, Integer> freq = new HashMap<>();
+        List<Integer> keys = new ArrayList<>();
 
         //1: Fill all in map with frequency
         for(int index = 0; index < nums.length; index++){
@@ -9,13 +10,9 @@ class Solution {
                int count = freq.get(nums[index]) + 1;
                freq.put(nums[index], count);
             }else{
+                keys.add(nums[index]);
                 freq.put(nums[index], 1);
             }
-        }
-
-        List<Integer> keys = new ArrayList<>();
-        for(int key : freq.keySet()){
-            keys.add(key);
         }
 
         // sort keys on frequency
