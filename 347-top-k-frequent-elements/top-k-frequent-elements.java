@@ -1,3 +1,10 @@
+/*
+ brute force - map + sorting based on freq
+
+ Time Complexity: O(N + U log U), where N is the number of elements in nums and U is the number of distinct values. Frequency counting takes O(N), while sorting the U distinct values takes O(U log U).
+
+Space Complexity: O(U + k), because the frequency map and distinct-value list store U entries, while the result stores k values.
+*/
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
         
