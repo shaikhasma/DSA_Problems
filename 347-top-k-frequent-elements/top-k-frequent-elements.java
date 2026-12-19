@@ -1,37 +1,43 @@
 /*
  brute force - map + sorting based on freq
-
  Time Complexity: O(N + U log U), where N is the number of elements in nums and U is the number of distinct values. Frequency counting takes O(N), while sorting the U distinct values takes O(U log U).
 
 Space Complexity: O(U + k), because the frequency map and distinct-value list store U entries, while the result stores k values.
 */
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
-        
-        Map<Integer, Integer> freq = new HashMap<>();
-        List<Integer> keys = new ArrayList<>();
+        HashMap<Integer, Integer> frequency = new HashMap<>();
 
-        //1: Fill all in map with frequency
-        for(int index = 0; index < nums.length; index++){
-            if(freq.containsKey(nums[index])){
-               int count = freq.get(nums[index]) + 1;
-               freq.put(nums[index], count);
-            }else{
-                keys.add(nums[index]);
-                freq.put(nums[index], 1);
+        // Save one occurrence count for every value.
+        for (int value : nums) {
+            int count = frequency.getOrDefault(value, 0);
+            frequency.put(value, count + 1);
+        }
+
+        PriorityQueue<int[]> minHeap = new PriorityQueue<>(
+            (first, second) -> first[0] - second[0]
+        );
+
+        // Let every distinct value compete for the heap.
+        for (int value : frequency.keySet()) {
+            int count = frequency.get(value);
+            minHeap.offer(new int[]{count, value});
+
+            // An overflow contains one weak candidate.
+            if (minHeap.size() > k) {
+                minHeap.poll();
             }
         }
 
-        // sort keys on frequency
-        keys.sort((a, b) -> 
-            freq.get(b) - freq.get(a)
-        );
+        int[] answer = new int[k];
+        int index = 0;
 
-        int[] ans = new int[k];
-        for(int index = 0; index < k ; index++){
-            ans[index] = keys.get(index);
+        // Extract every retained top-frequency value.
+        while (!minHeap.isEmpty()) {
+            answer[index] = minHeap.poll()[1];
+            index++;
         }
 
-        return ans;
+        return answer;
     }
 }
