@@ -1,44 +1,33 @@
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
-        HashMap<Integer, Integer> frequency = new HashMap<>();
- 
-        // Save one occurrence count for every value.
-        for (int value : nums) {
-            int count = frequency.getOrDefault(value, 0);
-            frequency.put(value, count + 1);
+        
+        Map<Integer, Integer> freq = new HashMap<>();
+
+        //1: Fill all in map with frequency
+        for(int index = 0; index < nums.length; index++){
+            if(freq.containsKey(nums[index])){
+               int count = freq.get(nums[index]) + 1;
+               freq.put(nums[index], count);
+            }else{
+                freq.put(nums[index], 1);
+            }
         }
- 
-        ArrayList<Integer> values = new ArrayList<>();
- 
-        // Store every distinct value once for sorting.
-        for (int value : frequency.keySet()) {
-            values.add(value);
+
+        List<Integer> keys = new ArrayList<>();
+        for(int key : freq.keySet()){
+            keys.add(key);
         }
- 
-        // Place larger saved frequencies first.
-        values.sort((first, second) ->
-            frequency.get(second) - frequency.get(first)
+
+        // sort keys on frequency
+        keys.sort((a, b) -> 
+            freq.get(b) - freq.get(a)
         );
- 
-        int[] answer = new int[k];
- 
-        // Copy only the first k sorted values.
-        for (int index = 0; index < k; index++) {
-            answer[index] = values.get(index);
+
+        int[] ans = new int[k];
+        for(int index = 0; index < k ; index++){
+            ans[index] = keys.get(index);
         }
- 
-        return answer;
+
+        return ans;
     }
 }
-
-/*
-[1,1,1,2,2,3],
-
-
-[1 - 3]
-[2 - 2]
-[3- 1]
-
-
-
-*/
