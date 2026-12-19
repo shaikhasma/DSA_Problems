@@ -3,6 +3,13 @@
  Time Complexity: O(N + U log U), where N is the number of elements in nums and U is the number of distinct values. Frequency counting takes O(N), while sorting the U distinct values takes O(U log U).
 
 Space Complexity: O(U + k), because the frequency map and distinct-value list store U entries, while the result stores k values.
+ 
+
+ Optimized approach - hashmap + priority queue
+ 
+Time Complexity: O(N), where N is the number of elements in nums, because frequency counting, bucket construction, bucket filling, and result collection together require linear work.
+
+Space Complexity: O(N), because the frequency map, bucket array, stored distinct values, and result can together use linear auxiliary space.
 */
 class Solution {
     public int[] topKFrequent(int[] nums, int k) {
