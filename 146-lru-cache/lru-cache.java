@@ -40,12 +40,12 @@ class LRUCache {
         Node node = new Node(key, value);
 
         if(map.containsKey(key))
-            removeNode(map.get(key));
+            removeNode(map.get(key));//map
 
         if(capacity == map.size())
-            removeNode(tail.prev);
+            removeNode(tail.prev);//
 
-        map.put(key,node);
+        //map.put(key,node);
         insertNextToHead(node);
     }
 
